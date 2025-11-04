@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🗺️ Harita Task – React & Next.js Real Estate Map App
 
-## Getting Started
+Bu proje, kullanıcıların **emlak ilanlarını harita üzerinde filtreleyerek görüntüleyebildiği** modern bir web uygulamasıdır.  
+React, Next.js, Redux Toolkit ve Leaflet teknolojileriyle geliştirilmiştir.
 
-First, run the development server:
+---
 
+## 🚀 Özellikler
+
+- 🌍 **Harita Entegrasyonu (Leaflet)**
+  - İlanların koordinatlarını harita üzerinde marker olarak gösterir.
+  - Seçilen ilan konumuna otomatik **zoom ve odaklama** yapılır.
+  - Seçili marker kırmızı renkle vurgulanır.
+
+- 🧭 **Filtreleme Sistemi (Redux Toolkit)**
+  - Durum, kategori, oda sayısı, alt kategori ve ilçe bazlı filtreleme.
+  - Filtreler global state’te tutulur (Redux).
+  - Filtreler URL parametrelerine senkronize edilir.
+  - Sayfa yenilense bile filtre durumu korunur.
+
+- 🏘️ **Dinamik Listeleme (Card View)**
+  - Haritadaki marker’larla senkronize çalışan ilan kartları.
+  - Kart seçildiğinde harita marker’ı aktifleşir ve zoom yapılır.
+
+- 🔄 **URL Senkronizasyonu**
+  - `useSearchParams` ile URL tabanlı filtre durumu yönetimi.
+  - Filtre değiştiğinde URL otomatik güncellenir.
+
+- 🧩 **Redux State Yönetimi**
+  - `filtersSlice` → Filtre CRUD işlemleri
+  - `listingsSlice` → İlan listesi ve seçili ilan bilgisi
+  - `Provider` yapısı ile global erişim
+
+- ⚡ **Modern Frontend Stack**
+  - Next.js 14 (App Router)
+  - React 18
+  - Redux Toolkit
+  - Material UI
+  - React-Leaflet (Leaflet 1.9)
+  - TypeScript
+
+---
+
+## ⚙️ Kurulum ve Çalıştırma
+
+### 1️⃣ Bağımlılıkları yükle
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2️⃣ Geliştirme modunda başlat
+```bash
+npm run dev
+```
+➡ [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🧭 Redux Yapısı (Filtre CRUD)
 
-## Learn More
+| İşlem | Redux Action | Açıklama |
+|--------|---------------|-----------|
+| **Create/Update** | `setFilter()` | Yeni filtre ekler veya günceller |
+| **Read** | `useSelector()` | Mevcut filtreleri okur |
+| **Delete (Tekil)** | `removeRoom()` | Belirli filtreyi kaldırır |
+| **Delete All** | `clearAll()` | Tüm filtreleri sıfırlar |
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🧩 Teknolojiler
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Kategori | Teknoloji |
+|-----------|------------|
+| Framework | Next.js 14, React 18 |
+| State Management | Redux Toolkit |
+| UI | Material UI (MUI) |
+| Harita | React Leaflet + Leaflet 1.9 |
+| Dil | TypeScript |
+| Diğer | URL sync, Suspense, Dynamic import |
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📄 Lisans
+Bu proje [MIT License](LICENSE) kapsamında yayınlanmıştır.
